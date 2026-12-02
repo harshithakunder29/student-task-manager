@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Task Manager</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>Student Task Manager</h1>
+            <p>Organize your studies. Stay productive.</p>
+        </header>
+
+        {% if message %}
+            <div class="message">{{ message }}</div>
+        {% endif %}
+
+        <section class="card">
+
+            <h2>Add New Task</h2>
+
+            <form action="/add" method="POST">
+                <input
+                    type="text"
+                    name="task_name"
+                    placeholder="Enter your task..."
+                    required
+                >
+                <button type="submit">Add Task</button>
+            </form>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Search Task</h2>
+
+            <form action="/search" method="POST">
+                <input
+                    type="number"
+                    name="task_id"
+                    placeholder="Enter Task ID"
+                    min="1"
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            {% if searched_task %}
+                <div class="search-result">
+                    <p>ID: {{ searched_task.id }}</p>
+                    <p>Name: {{ searched_task.name }}</p>
+                    <p>Status: {{ searched_task.status }}</p>
+                </div>
+            {% endif %}
+
+        </section>
+
+        <section class="card">
+
+            <h2>My Tasks</h2>
+
+            {% if tasks %}
+
+                {% for task in tasks %}
+
+                    <div class="task">
+
+                        <div>
+                            <h3>{{ task.name }}</h3>
+                            <p>Task ID: {{ task.id }}</p>
+
+                            <span class="{{ 'completed' if task.status == 'Completed' else 'pending' }}">
+                                {{ task.status }}
+                            </span>
+                        </div>
+
+                        <div class="actions">
+
+                            {% if task.status == "Pending" %}
+                                <form action="/complete/{{ task.id }}" method="POST">
+                                    <button class="complete-btn" type="submit">
+                                        Complete
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            <form action="/delete/{{ task.id }}" method="POST">
+                                <button class="delete-btn" type="submit">
+                                    Delete
+                                </button>
+                            </form>
+
+                        </div>
+
+                    </div>
+
+                {% endfor %}
+
+            {% else %}
+
+                <p class="empty">No tasks added yet.</p>
+
+            {% endif %}
+
+        </section>
+
+        <footer>
+            <p>Student Task Manager | Built with Python and Flask</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
+
