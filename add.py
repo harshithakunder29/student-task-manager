@@ -1,21 +1,20 @@
+
 import task_store
 
 
-def add_task():
-    name = input("Enter task name: ")
+def add_task(name, description=""):
 
-    if not name.strip():
-        print("Task name cannot be empty!")
-        return
+    if not name or not name.strip():
+        return False
 
     task = {
         "id": task_store.next_id,
         "name": name.strip(),
+        "description": description.strip(),
         "status": "Pending"
     }
 
     task_store.tasks.append(task)
-    print("Task added successfully!")
-    print("Task ID:", task_store.next_id)
-
     task_store.next_id += 1
+
+    return True

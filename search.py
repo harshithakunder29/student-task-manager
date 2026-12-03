@@ -1,35 +1,24 @@
+
 import task_store
 
 
-def search_task():
-    try:
-        task_id = int(input("Enter Task ID to search: "))
-    except ValueError:
-        print("Please enter a valid number!")
-        return
+def search_task(task_id):
 
     for task in task_store.tasks:
         if task["id"] == task_id:
-            print("Task Found!")
-            print("Task ID:", task["id"])
-            print("Task Name:", task["name"])
-            print("Status:", task["status"])
-            return
+            return task
 
-    print("Task not found!")
+    return None
 
 
-def complete_task():
-    try:
-        task_id = int(input("Enter Task ID to complete: "))
-    except ValueError:
-        print("Please enter a valid number!")
-        return
+def complete_task(task_id):
 
-    for task in task_store.tasks:
-        if task["id"] == task_id:
-            task["status"] = "Completed"
-            print("Task marked as Completed!")
-            return
+    task = search_task(task_id)
 
-    print("Task not found!")
+    if task:
+        task["status"] = "Completed"
+        task_store.tasks.remove(task)
+        task_store.completed_tasks.append(task)
+        return True
+
+    return False
